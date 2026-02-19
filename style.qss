@@ -1,0 +1,60 @@
+
+* {
+    background
+}
+
+#h1 {
+    font-weight: bold;
+    font-size: 25px;
+    color: #dfaf71;
+}
+
+#h2 {
+    font-weight: bold;
+    font-size: 18px;
+    color: #110f0c;
+}
+
+#h3 {
+    font-size: 14px;
+    color: #322920
+}
+
+#h4 {
+    font-size: 11px;
+    color: #322920
+}
+
+QPushButton {
+    padding: 5px 10px;
+}
+
+QPushButton:hover {
+    padding: 5px 10px;
+    background-color: #e2d3c7;
+}
+
+QPushButton:checked {
+    padding: 5px 10px;
+    background-color: #e2d3c7;
+}
+
+QTabWidget::pane {
+  border: 1px solid lightgray;
+  top:-1px; 
+} 
+
+QTabBar::tab {
+  background-color: #e2d3c7; 
+  border: 1px solid lightgray; 
+  border-radius: 2px;
+  padding: 5px 30px;
+  margin-right: 5px;
+
+} 
+
+QTabBar::tab:selected { 
+  background-color:#32231f; 
+  color: #e2d3c7;
+  margin-bottom: -1px; 
+}
