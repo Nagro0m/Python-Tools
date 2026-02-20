@@ -4,6 +4,8 @@ from pages import character_page, loot_page, monster_page, place_page
 from widgets import campaign_widget, display_list_widget
 from core.main_manager import MainManager
 import sys
+from widgets.display_list_widget import DisplayList
+from widgets.pop_up_widget import PopUp
 
 class DnDHome(QMainWindow):
     def __init__(self):
@@ -27,7 +29,8 @@ class DnDHome(QMainWindow):
 
         self.header_layout = QHBoxLayout()
         self.content_layout = QHBoxLayout()
-        
+        self.campaign_layout = QVBoxLayout()
+
         title = QLabel("Créateur de Campagnes D&D")
         title.setObjectName("h1")
         self.header_layout.addWidget(title)
@@ -43,11 +46,16 @@ class DnDHome(QMainWindow):
 
         self.content_layout.addWidget(self.tab_widget)
 
-        self.main_layout.addLayout(self.content_layout)
+
+        self.display_all_players_in_campaign()
+
+        self.main_layout.addLayout(self.campaign_layout, 1)
+        self.main_layout.addLayout(self.content_layout, 3)
 
         self.global_layout.addLayout(self.header_layout)
         self.global_layout.addLayout(self.test_layout)
         self.global_layout.addLayout(self.main_layout)
+
         _central_widget.setLayout(self.global_layout)
         self.setCentralWidget(_central_widget)
 
@@ -87,6 +95,43 @@ class DnDHome(QMainWindow):
                 if sub_layout is not None:
                     self.clear_layout(sub_layout)
 
+    def display_all_campaign(self):
+        pass
+
+    def display_all_players_in_campaign(self):
+        self.clear_layout(self.campaign_layout)
+
+        label = QLabel("Characters")
+        button = QPushButton("+ Add")
+        button.clicked.connect(self.on_add_player)
+
+        self.characters_list = DisplayList(self.manager.campaign.select_campaign(0).characters)
+
+        title_layout = QHBoxLayout()
+        title_layout.addWidget(label)
+        title_layout.addStretch()
+        title_layout.addWidget(button)
+
+        self.campaign_layout.addSpacing(10)
+        self.campaign_layout.addLayout(title_layout)
+        self.campaign_layout.addWidget(self.characters_list)
+        self.campaign_layout.addStretch()
+
+    def on_add_player(self):
+        label = QLabel("Select the character to add")
+        self.chara_list = DisplayList(self.manager.character.all_character)
+        self.subscribe_to_all_characters_buttons(self.manager.character.all_character)
+
+        self.pop_up = PopUp(self, [label, self.chara_list])
+        self.pop_up.validate_button.clicked.connect(self.on_player_added)
+        self.pop_up.exec_()
+
+    def subscribe_to_all_characters_buttons(self, _chara):
+        self.current_chara = _chara
+
+    def on_player_added(self):
+        self.manager.campaign.select_campaign(0).add_chara(self.current_chara)
+        self.display_all_players_in_campaign()
 
 app = QApplication(sys.argv)
 window = DnDHome()

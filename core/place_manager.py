@@ -1,8 +1,4 @@
-
-# contient tout les players
 from models.place import Place
-
-# va regrouper toutes les campagnes
 
 class PlaceManager():
     all_place: Place = []

@@ -7,7 +7,10 @@ class CampaignManager():
     current_edited_campaign = 0
 
     def __init__(self):
-        pass
+        self.create_new_campaign("Les Terres Oubliées", None, None)
+        self.create_new_campaign("La Malédiction du Donjon", None, None)
+        self.create_new_campaign("L'Empire Brisé", None, None)
+
 
     def create_new_campaign(self, _name, _places, _characters):
         campaign = Campaign(_name, _places, _characters)

@@ -1,9 +1,4 @@
-
-
-# contient tout les players
 from models.monster import Monster
-
-# va regrouper toutes les campagnes
 
 class MonsterManager():
     all_monsters: Monster = []
